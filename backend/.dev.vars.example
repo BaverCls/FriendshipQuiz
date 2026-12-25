@@ -1,0 +1,4 @@
+# Local defaults bypass Turnstile. To test it, set TURNSTILE_MODE=required
+# and provide a Cloudflare Turnstile test secret.
+# TURNSTILE_MODE=required
+# TURNSTILE_SECRET=
