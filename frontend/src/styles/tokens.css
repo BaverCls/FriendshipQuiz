@@ -1,0 +1,57 @@
+:root {
+  /* Paper */
+  --paper: #fffaf3;
+  --paper-edge: #ecd9cd;
+  --kagit: #fbefe6;
+  --pudra: #f3dcd7;
+  --gul: #dfb1ad;
+
+  /* Ink */
+  --ink: #3d2420;
+  --ink-soft: #6e4b45;
+  --berry: #7c2142;
+  --berry-deep: #5d1430;
+  --berry-wash: #f6e1e2;
+  --rose: #c97f83;
+  --peach: #f0b48f;
+  --lavender: #c6bddd;
+  --plum: #574a78;
+  --danger: #a3261f;
+  --line: #dfc6bb;
+
+  /* Type */
+  --serif: 'Young Serif', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --letter: 'Literata', Georgia, serif;
+  --hand: 'Mynerve', 'Segoe Print', cursive;
+  --t-small: 0.9375rem;
+  --t-body: 1.0625rem;
+  --t-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --t-h3: 1.25rem;
+  --t-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --t-h1: clamp(1.9375rem, 1.6rem + 1.6vw, 2.875rem);
+  --t-display: clamp(2.875rem, 1.6rem + 5.6vw, 5.75rem);
+
+  /* Space: 4 px base */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --s9: 7rem;
+
+  /* Paper is cut square, controls are soft */
+  --r-paper: 4px;
+  --r-control: 12px;
+  --lift-1: 0 1px 0 rgb(93 20 48 / 0.08), 0 6px 14px -8px rgb(93 20 48 / 0.28);
+  --lift-2: 0 1px 0 rgb(93 20 48 / 0.06), 0 26px 44px -26px rgb(93 20 48 / 0.5);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ground: var(--pudra);
+}
+:root[data-ground='kagit'] { --ground: var(--kagit); }
+:root[data-ground='pudra'] { --ground: var(--pudra); }
+:root[data-ground='gul'] { --ground: var(--gul); --ink-soft: #55332f; }

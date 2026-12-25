@@ -1,0 +1,62 @@
+/* Stamps */
+.stamp { width: 5rem; height: auto; flex: none; filter: drop-shadow(0 1px 1px rgb(93 20 48 / 0.22)) drop-shadow(0 4px 6px rgb(93 20 48 / 0.12)); }
+.waves { color: var(--ink); opacity: 0.62; }
+.postmark { color: var(--berry); }
+.postmark-score { font: 400 64px var(--serif); fill: currentColor; letter-spacing: -0.03em; }
+.postmark-note { font: 600 14px var(--sans); fill: currentColor; }
+
+/* Envelope. Every measure is a share of its own width, so it scales from a thumbnail to the hero. */
+.env { --env: #e3a9a5; --env-top: #ebb8b3; --env-side: #d79b98; --lin: #fff3ea; --lin-ink: #7c2142; container-type: inline-size; position: relative; width: 100%; aspect-ratio: 3 / 2; }
+.env-seftali { --env: #f0c19c; --env-top: #f6cfaf; --env-side: #e4b08a; --lin: #fff5e8; --lin-ink: #c0606f; }
+.env-lavanta { --env: #c3b9dc; --env-top: #d1c9e6; --env-side: #b2a7cf; --lin: #f7f0ff; --lin-ink: #574a78; }
+.env-fildisi { --env: #f8ead9; --env-top: #fff5e8; --env-side: #ecdac6; --lin: #f0b48f; --lin-ink: #fff5e8; }
+.env-visne { --env: #862a4b; --env-top: #97365a; --env-side: #74203f; --lin: #f3cdb2; --lin-ink: #7c2142; }
+.env::after { content: ''; position: absolute; z-index: -1; inset: auto 4% -3%; height: 20%; background: rgb(93 20 48 / 0.35); filter: blur(14px); }
+.env-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.env-back { z-index: 0; }
+.env-pocket { z-index: 3; }
+.liner-ground { fill: var(--lin); }
+.liner-ink { fill: var(--lin-ink); opacity: 0.78; }
+.liner-line { stroke: var(--lin-ink); opacity: 0.78; }
+.env-inner-shade { fill: rgb(93 20 48 / 0.16); }
+.env-paper { fill: var(--env); }
+.env-paper-top { fill: var(--env-top); }
+.env-paper-side { fill: var(--env-side); }
+.env-pocket .env-paper { filter: drop-shadow(0 -1px 1.5px rgb(93 20 48 / 0.24)); }
+.env-flap { position: absolute; z-index: 4; inset: 0 0 auto; height: 63%; transform-origin: 50% 0; perspective: 220cqw; transition: z-index 0s 0.26s; pointer-events: none; }
+.env-flap svg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 0; backface-visibility: hidden; transition: transform 0.52s cubic-bezier(0.5, 0.05, 0.3, 1); }
+.env-flap-in { transform: rotateX(180deg); }
+.env-flap-out { transform: rotateX(0deg); filter: drop-shadow(0 1.5px 2px rgb(93 20 48 / 0.32)); }
+/* The inner face is drawn right way up, then folded with the flap. */
+.is-open > .env-flap { z-index: 1; }
+.is-open > .env-flap .env-flap-out { transform: rotateX(180deg); }
+.is-open > .env-flap .env-flap-in { transform: rotateX(180deg) scaleY(1); }
+.env-flap-in { transform: rotateX(0deg); visibility: hidden; transition: transform 0.52s cubic-bezier(0.5, 0.05, 0.3, 1), visibility 0s 0.26s !important; backface-visibility: visible !important; }
+.is-open > .env-flap .env-flap-in { visibility: visible; }
+.env-letter { position: absolute; z-index: 2; left: 5%; right: 5%; bottom: 3%; height: 500%; overflow: hidden; pointer-events: none; clip-path: inset(0 -10% 0 -10%); overflow: visible; }
+.env-letter > * { position: absolute; inset: auto 0 0; pointer-events: auto; transition: transform 0.62s var(--ease); }
+.env-label { position: absolute; z-index: 5; inset: auto 6% 5%; text-align: center; color: var(--ink); font-size: clamp(1rem, 9.5cqw, 1.625rem); line-height: 1.15; }
+.env-label .hand { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; padding: 0.1em 0.1em 0; }
+.env-visne .env-label { color: var(--paper); }
+.seal { width: 3.5rem; height: 3.5rem; flex: none; }
+.seal-wax { fill: var(--berry); }
+.seal-ring { fill: none; stroke: var(--rose); stroke-width: 1.6; }
+.seal text { font: 400 25px var(--serif); fill: var(--paper); }
+.env-visne .seal-wax { fill: var(--peach); }
+.env-visne .seal text { fill: var(--berry-deep); }
+.env-visne .seal-ring { stroke: var(--berry); }
+.env-seal { position: absolute; z-index: 6; left: 50%; top: 58%; width: 21cqw; height: 21cqw; translate: -50% -50%; filter: drop-shadow(0 2px 2px rgb(93 20 48 / 0.35)); animation: seal-in 0.36s 0.42s var(--ease) both; }
+@keyframes seal-in { from { opacity: 0; transform: scale(1.7) rotate(14deg); } }
+.mini-letter { height: 62cqw; background: repeating-linear-gradient(transparent 0 6.4cqw, rgb(124 33 66 / 0.2) 6.4cqw 6.9cqw) 0 7cqw / 74% 100% no-repeat content-box, var(--paper); padding-inline: 9cqw; border-radius: 3px; transform: translateY(8%); box-shadow: 0 0 0 1px rgb(93 20 48 / 0.07); }
+.is-open > .env-letter > .mini-letter { transform: translateY(-34%); }
+
+/* Postcard: invitation */
+.postcard { position: relative; width: 100%; max-width: 38rem; padding: clamp(1.5rem, 5vw, 2.75rem); background: var(--paper); border-radius: var(--r-paper); box-shadow: var(--lift-2); }
+.postcard-stamp { position: relative; float: right; margin: -0.25rem 0 var(--s4) var(--s4); }
+.postcard-stamp .stamp { width: clamp(5rem, 20vw, 6.75rem); transform: rotate(2deg); }
+.postcard-stamp .waves { position: absolute; width: 8.5rem; right: 45%; top: 22%; transform: rotate(-4deg); }
+.postcard-from { color: var(--ink-soft); font-weight: 600; padding-top: 4.75rem; }
+.postcard-title { font-size: clamp(2rem, 1.4rem + 3vw, 3.125rem); margin-top: var(--s2); clear: none; overflow-wrap: anywhere; }
+.postcard-message { clear: both; margin-top: var(--s5); font: 400 1.125rem/1.65 var(--letter); white-space: pre-line; overflow-wrap: anywhere; }
+.postcard-sign { font-size: 1.625rem; margin-top: var(--s2); }
+.postcard-foot { clear: both; margin-top: var(--s5); padding-top: var(--s5); border-top: 1.5px dashed var(--line); display: grid; gap: var(--s3); font-size: var(--t-small); color: var(--ink-soft); }
