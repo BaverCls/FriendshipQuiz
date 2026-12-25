@@ -90,7 +90,7 @@ export const errors = {
   ATTEMPT_INCOMPLETE: 'Devam etmek için testi tamamla.',
   ANSWER_OUT_OF_ORDER: 'Bu soru artık yanıtlanamaz. Güncel soruyu aç.',
   LEADERBOARD_FORBIDDEN: 'Sıralamayı görmek için test sonucunu kaydet.',
-  RESULT_REMOVED: 'Test sahibi bu sonucu sıralamadan kaldırdı.',
+  RESULT_REMOVED: 'Bu sonuç sıralamadan kaldırıldı.',
   PAYLOAD_TOO_LARGE: 'Gönderilen veri çok büyük.',
   UNSUPPORTED_MEDIA_TYPE: 'İstek JSON biçiminde olmalı.',
   RATE_LIMITED: 'Çok fazla istek gönderdin. Biraz sonra tekrar dene.',

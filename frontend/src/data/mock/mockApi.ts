@@ -203,6 +203,15 @@ export const mockApi: Api = {
     }
     return attemptState(quiz, attempt)
   })),
+  withdraw: code => respond(() => mutate(state => {
+    const quiz = find(state, code)
+    const attempt = requireAttempt(quiz)
+    if (!attempt.registeredAt) throw failure('NOT_FOUND')
+    attempt.displayName = null
+    attempt.removedAt ??= now()
+    quiz.letters = quiz.letters.filter(letter => letter.participantId !== attempt.id)
+    return attemptState(quiz, attempt)
+  })),
   leaderboard: (code, limit, offset) => respond(() => {
     const state = read()
     const quiz = find(state, code)

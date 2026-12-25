@@ -6,10 +6,11 @@ import {
 } from '../../shared/contracts'
 import type { PublishedQuiz } from '../../shared/contracts'
 import { API_PREFIX, categories } from '../../shared/domain'
+import { purgeExpired } from './retention'
 import {
   answer, attemptState, register, requireAttempt, score, startAttempt,
 } from './attempts'
-import type { WorkerEnv } from './env'
+import type { Bindings, WorkerEnv } from './env'
 import { data, failure, HttpError, json, limitBody, parse } from './http'
 import type { ApiContext } from './http'
 import { deleteLetter, leaderboard, letterDetail, letters, readLetter, removeEntry } from './leaderboard'
@@ -141,6 +142,13 @@ api.post('/quizzes/:code/attempt/registration', async c => {
   const registered = await register(c.env.DB, attempt, input.displayName, input.letter)
   return data(c, await attemptState(c.env.DB, registered))
 })
+api.delete('/quizzes/:code/attempt/registration', async c => {
+  const target = await quiz(c)
+  const browser = await requireBrowser(c)
+  const attempt = await requireAttempt(c.env.DB, target.id, browser)
+  if (!attempt.removed_at) await removeEntry(c.env.DB, target.id, attempt.id)
+  return data(c, await attemptState(c.env.DB, await requireAttempt(c.env.DB, target.id, browser)))
+})
 
 api.get('/quizzes/:code/leaderboard', async c => {
   const target = await quiz(c)
@@ -225,4 +233,7 @@ api.delete('/quizzes/:code/manage/letters/:id', async c => {
   return data(c, { deleted: true })
 })
 
-export default api
+export default {
+  fetch: api.fetch,
+  async scheduled(_event, env) { await purgeExpired(env.DB) },
+} satisfies ExportedHandler<Bindings>

@@ -19,7 +19,8 @@ import { EditQuiz } from '../screens/manage/EditQuiz'
 import { ManagedLeaderboard } from '../screens/manage/ManagedLeaderboard'
 import { Inbox } from '../screens/manage/Inbox'
 import { Reader } from '../screens/manage/Reader'
-import { createPath, demoPath, homePath, joinPath, questionsPath, sharePath } from './paths'
+import { Privacy } from '../screens/legal/Privacy'
+import { createPath, demoPath, homePath, joinPath, privacyPath, questionsPath, sharePath } from './paths'
 import { match, navigate, usePathname } from './router'
 
 // Checked inline so the bundler can drop the whole menu from production builds.
@@ -38,6 +39,7 @@ const routes: [pattern: string, render: (params: Params) => ReactNode][] = [
   ['/quiz/:code/sonuc', ({ code }) => <Result code={code} />],
   ['/quiz/:code/mektup', ({ code }) => <Write code={code} />],
   ['/quiz/:code/siralama', ({ code }) => <Leaderboard code={code} />],
+  [privacyPath, () => <Privacy />],
   ['/yonet', () => <MissingManagementLink />],
   ['/yonet/:code', ({ code }) => <Manage code={code} />],
   ['/yonet/:code/duzenle', ({ code }) => <EditQuiz code={code} />],

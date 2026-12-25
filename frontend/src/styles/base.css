@@ -34,3 +34,8 @@ main:focus, [tabindex='-1']:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
+
+.page-foot { padding: 0 1.25rem calc(var(--s4) + env(safe-area-inset-bottom)); text-align: center; font-size: var(--t-small); }
+.page-foot a { display: inline-block; padding: var(--s3); color: var(--ink-soft); }
+.page.has-bar > main { padding-bottom: var(--s7); }
+.page.has-bar > .page-foot { padding-bottom: 7rem; }

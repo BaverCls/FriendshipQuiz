@@ -38,7 +38,7 @@ export function Share() {
         </section>
         <section className="share-private" aria-labelledby="private-title">
           <h2 id="private-title"><Icon name="key" />Bu bağlantı yalnızca senin</h2>
-          <p>Sonuçları ve mektupları buradan açarsın. Arkadaşlarınla paylaşma, bağlantıya sahip olan herkes mektuplarını okuyabilir. <strong>Kaybedersen yenisini veremeyiz</strong>, şimdi kendine gönder ya da kaydet.</p>
+          <p>Sonuçları ve mektupları buradan açarsın. Arkadaşlarınla paylaşma, bağlantıya sahip olan herkes mektuplarını okuyabilir. <strong>Kaybedersen yenisini veremeyiz</strong>, şimdi kendine gönder ya da kaydet. Testin yayınlandıktan bir yıl sonra kendiliğinden silinir.</p>
           <PrivateLink url={managementUrl} onCopied={() => setSaved(true)} />
           <ButtonLink look="quiet" href={managementPath(quiz.code, managementSecret)}>Testini yönetmeye başla</ButtonLink>
         </section>

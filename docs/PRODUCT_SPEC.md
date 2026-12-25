@@ -22,6 +22,8 @@ The application is Turkish and mobile-first. A creator publishes a quiz about th
 - Owners and registered participants can view the leaderboard. Rankings order by verified score descending. Equal scores share the same competition rank, for example 1, 1, 3. A random entry identifier gives a stable display order within a tie.
 - The dashboard shows counts and score statistics for visible registered entries, along with the unread letter count. Empty score statistics are null. Letter bodies, read state, and moderation controls are owner-only.
 - Deleting a letter leaves the leaderboard entry intact. Removing an entry hides the name and score from the leaderboard and deletes its letter. The underlying attempt stays completed, and the participant can still see their own result. Removal revokes participant leaderboard access and prevents re-registration or replay on that browser.
+- Participants can erase their own name and letter from the leaderboard screen, with the same result as removal by the owner.
+- Quizzes and all related records are deleted automatically 365 days after publication. `/gizlilik` holds the KVKK notice.
 - Deleting a quiz removes its live D1 data by foreign-key cascade, including owner sessions, questions, attempts, answers, and letters. See the README for historical database retention.
 
 The MVP excludes accounts, email recovery, uploaded photos, paid plans, AI question generation, multilingual mode, notifications, and social login. The frontend shell is ready for the separate UI implementation.

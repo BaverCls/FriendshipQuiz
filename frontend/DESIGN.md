@@ -87,16 +87,16 @@ src/api.ts     gerçek HTTP istemcisi
 
 Ekranlar `api.ts` dosyasını doğrudan çağırmaz, `src/data` üzerinden geçer. Mock, `typeof api` tipini uygular. API imzası değişirse mock derlenmez.
 
-- Mock (varsayılan): `npm run dev:web`
+- Mock (geliştirmede varsayılan): `npm run dev:web`
 - Gerçek Worker: `frontend/.env.local` içine `VITE_USE_MOCK=0`
 - Ekran menüsü: `http://localhost:5173/onizleme`. Üretim derlemesine girmez, `VITE_ENABLE_PREVIEW=1` ile açılır.
 
 Mock veriyi, cevapları ve yönetim anahtarını düz `localStorage` içinde tutar. Yalnızca gösterim içindir.
 
-## Entegrasyonda yapılacaklar
+## Entegrasyon notları
 
-1. **Turnstile yok.** Üretimde yayınlama ve kayıt için `turnstileToken` zorunlu. `Questions.tsx` ve `Write.tsx` içine eklenmeli.
+1. **Turnstile** `src/ui/BotCheck.tsx` içindedir. Yayınlama ve kayıt sırasında yüklenir, yalnızca gerekirse görünür.
 2. **Mektupta puan yok.** `Letter` tipi `score` taşımıyor. Arayüz alanı gelirse gösterir, gelmezse gizler.
 3. **"Sen" işareti yerel.** Sıralama yanıtında `isMe` olmadığı için kişinin satırı tarayıcıda saklanan ad ve puanla bulunur. Aynı ad ve puan varsa ilk satır işaretlenir.
 4. **Hatırlama seçimi yok.** Yönetim oturumu her zaman `remember: true` ile açılır (30 gün). Ortak bilgisayarlar için bir onay kutusu eklenebilir.
-5. **Yayın derlemesinde** `VITE_USE_MOCK=0` verilmeli, yoksa mock yayına çıkar.
+5. **Mock yalnızca geliştirmede varsayılandır.** Derleme Worker kullanır, `VITE_USE_MOCK=1` ile mock açılır.

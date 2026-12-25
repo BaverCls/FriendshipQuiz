@@ -3,6 +3,8 @@ export const QUESTION_COUNT = 10
 export const OPTION_COUNT = 4
 export const POINTS_PER_ANSWER = 10
 export const MAX_SCORE = QUESTION_COUNT * POINTS_PER_ANSWER
+/** Quizzes and everything attached to them are deleted this long after publication. */
+export const RETENTION_DAYS = 365
 export const DEFAULT_QUIZ_TITLE = 'Beni ne kadar tanıyorsun?'
 export const DEFAULT_PROJECT_NAME = 'Arkadaşlık Testi'
 export const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'

@@ -109,3 +109,7 @@
 .state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s3); }
 .rubber { position: absolute; z-index: 9; right: -0.75rem; bottom: 1rem; padding: 0.25rem 0.75rem; border: 3px solid var(--berry); border-radius: 6px; background: rgb(255 250 243 / 0.86); color: var(--berry); font: 400 1.375rem/1.2 var(--serif); transform: rotate(-9deg); animation: strike 0.32s 0.15s var(--ease) both; }
 @keyframes strike { from { opacity: 0; transform: rotate(-3deg) scale(1.5); } }
+
+.privacy-note { font-size: var(--t-small); color: var(--ink-soft); }
+/* Turnstile shows itself only when it needs a tap, above the fixed builder bar. */
+.bot-check { position: fixed; z-index: 30; left: 50%; bottom: 7.5rem; transform: translateX(-50%); }

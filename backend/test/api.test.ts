@@ -6,10 +6,11 @@ import type {
   PublishedQuiz, QuestionTemplate, QuizInput, Score,
 } from '../../shared/contracts'
 import { quizSchema } from '../../shared/contracts'
-import { API_PREFIX, CODE_ALPHABET, DEFAULT_QUIZ_TITLE } from '../../shared/domain'
+import { API_PREFIX, CODE_ALPHABET, DEFAULT_QUIZ_TITLE, RETENTION_DAYS } from '../../shared/domain'
 import type { Bindings } from '../src/env'
 import app from '../src/index'
 import { publishQuiz } from '../src/quizzes'
+import { purgeExpired } from '../src/retention'
 import { hash } from '../src/security'
 
 const bindings = env as unknown as Bindings & { TEST_MIGRATIONS: Parameters<typeof applyD1Migrations>[1] }
@@ -388,5 +389,54 @@ describe('request protection', () => {
     expect(browser.headers.get('Set-Cookie')).toMatch(/__Host-fq_browser=.*HttpOnly.*Secure.*SameSite=Strict/i)
     const session = await client.call('POST', pathOf(quiz.quiz.code) + '/manage/session', { secret: quiz.managementSecret })
     expect(session.headers.get('Set-Cookie')).toMatch(/__Secure-fq_manager=.*HttpOnly.*Secure.*SameSite=Strict/i)
+  })
+})
+
+describe('privacy', () => {
+  async function registered(path: string) {
+    const client = await participant(path)
+    for (let position = 1; position <= 10; position++) {
+      await client.ok('POST', path + '/attempt/answers', { questionPosition: position, optionPosition: 2 })
+    }
+    await client.error('DELETE', path + '/attempt/registration', 404, 'NOT_FOUND')
+    await client.ok('POST', path + '/attempt/registration', { displayName: 'Ece', letter: 'Merhaba' })
+    return client
+  }
+
+  it('lets a participant erase their own name and letter without a replay', async () => {
+    const quiz = await publish()
+    const manager = await owner(quiz)
+    const [client, other] = [await registered(quiz.path), await registered(quiz.path)]
+    const own = quiz.path + '/attempt/registration'
+    await new Client().error('DELETE', own, 401, 'BROWSER_SESSION_REQUIRED')
+    await manager.error('DELETE', own, 401, 'BROWSER_SESSION_REQUIRED')
+    await client.error('DELETE', own, 403, 'ORIGIN_FORBIDDEN', undefined, { Origin: 'https://evil.example' })
+    for (let repeat = 0; repeat < 2; repeat++) {
+      expect(await client.ok('DELETE', own)).toMatchObject({ status: 'completed', registration: 'removed', result: { score: 100 } })
+    }
+    await client.error('GET', quiz.path + '/leaderboard', 403, 'LEADERBOARD_FORBIDDEN')
+    await client.error('POST', own, 409, 'RESULT_REMOVED', { displayName: 'Ece' })
+    await client.error('POST', quiz.path + '/attempt', 409, 'ALREADY_COMPLETED')
+    // Only the caller's data goes.
+    expect((await manager.ok<Page<Letter>>('GET', quiz.path + '/manage/letters')).items).toHaveLength(1)
+    expect((await other.ok<Page<unknown>>('GET', quiz.path + '/leaderboard')).items).toHaveLength(1)
+  })
+
+  it('purges quizzes past the retention period with everything attached, and keeps newer ones', async () => {
+    const [old, recent] = [await publish(), await publish()]
+    await owner(old)
+    await registered(old.path)
+    const age = (code: string, days: number) => db.prepare('UPDATE quizzes SET created_at = ? WHERE code = ?')
+      .bind(new Date(Date.now() - days * 86_400_000).toISOString(), code).run()
+    await age(old.quiz.code, RETENTION_DAYS + 1)
+    await age(recent.quiz.code, RETENTION_DAYS - 1)
+    const { id } = (await db.prepare('SELECT id FROM quizzes WHERE code = ?').bind(old.quiz.code).first<{ id: string }>())!
+    await purgeExpired(db)
+    await new Client().error('GET', old.path, 404, 'NOT_FOUND')
+    await new Client().ok('GET', recent.path)
+    const tables = ['questions', 'question_options', 'attempts', 'attempt_answers', 'letters', 'management_sessions']
+    for (const table of tables) {
+      expect(await db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE quiz_id = ?`).bind(id).first('n'), table).toBe(0)
+    }
   })
 })

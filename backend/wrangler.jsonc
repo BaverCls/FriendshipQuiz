@@ -25,8 +25,19 @@
   "env": {
     "production": {
       "name": "friendship-quiz",
+      // One origin for UI and API: session cookies are SameSite=Strict.
+      "workers_dev": true,
+      "preview_urls": false,
+      "observability": { "enabled": false },
+      "assets": {
+        "directory": "../frontend/dist",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/api/*"]
+      },
+      // Daily deletion of quizzes past the retention period.
+      "triggers": { "crons": ["17 3 * * *"] },
       "vars": {
-        "APP_ORIGIN": "https://quiz.example.com",
+        "APP_ORIGIN": "https://friendship-quiz.SUBDOMAIN.workers.dev",
         "APP_MODE": "production",
         "TURNSTILE_MODE": "required"
       },

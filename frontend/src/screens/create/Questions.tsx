@@ -5,6 +5,7 @@ import { Redirect, navigate } from '../../app/router'
 import { api, toApiError } from '../../data'
 import { quizDraft } from '../../data/local'
 import { BackLink, Page } from '../../ui/Page'
+import { useBotCheck } from '../../ui/BotCheck'
 import { toast } from '../../ui/toast'
 import { Builder } from './Builder'
 import { Steps } from './Steps'
@@ -20,12 +21,14 @@ export const lastPublished = {
 export function Questions() {
   const [draft, setDraft] = useStoredDraft()
   const [busy, setBusy] = useState(false)
+  const { getToken, botCheck } = useBotCheck('publish')
   if (!draft.creatorName.trim()) return <Redirect to={createPath} />
 
   const publish = async () => {
     setBusy(true)
     try {
-      lastPublished.set(await api.publish(toInput(draft)))
+      const turnstileToken = await getToken()
+      lastPublished.set(await api.publish({ ...toInput(draft), ...(turnstileToken && { turnstileToken }) }))
       quizDraft.set(null)
       navigate(sharePath, { replace: true })
     } catch (error) {
@@ -39,6 +42,7 @@ export function Questions() {
       <Steps current={2} />
       <Builder questions={draft.questions} onChange={questions => setDraft({ questions })} onSubmit={() => void publish()} submitLabel="Testi yayınla" busy={busy}
         intro={<div className="builder-intro"><h1>On soruda sen</h1><p>Bir soruya dokun, metnini istediğin gibi değiştir, doğru cevabı işaretle.</p></div>} />
+      {botCheck}
     </Page>
   )
 }

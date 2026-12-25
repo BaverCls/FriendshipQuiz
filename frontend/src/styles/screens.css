@@ -387,3 +387,9 @@
   .ranking .ticks { display: none; }
   .ranking li { grid-template-columns: 2rem 1fr 2.75rem; }
 }
+
+/* Privacy notice */
+.legal { max-width: 44rem; margin-inline: auto; padding: var(--s6) clamp(1.25rem, 5vw, 3rem) var(--s7); background: var(--paper); border-radius: var(--r-paper); box-shadow: var(--lift-1); display: grid; gap: var(--s4); }
+.legal h2 { margin-top: var(--s4); font-size: var(--t-h3); }
+.legal ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: var(--s2); }
+.board-own { margin-top: var(--s5); text-align: center; }

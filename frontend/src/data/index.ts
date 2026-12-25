@@ -2,13 +2,16 @@ import { api as httpApi, ApiRequestError } from '../api'
 import { errors } from '../../../shared/contracts'
 import type { ApiError, AttemptState, Letter } from '../../../shared/contracts'
 import { mockApi } from './mock/mockApi'
+import { withdraw } from './withdraw'
 
 /** The HTTP client's own signature is the contract; the mock has to match it to compile. */
-export type Api = typeof httpApi
+const workerApi = { ...httpApi, withdraw }
+export type Api = typeof workerApi
 
-/** Set VITE_USE_MOCK=0 to talk to the Worker. */
-export const USING_MOCK = import.meta.env.VITE_USE_MOCK !== '0'
-export const api: Api = USING_MOCK ? mockApi : httpApi
+/** The mock is a development default only. A build uses it only when asked, so it cannot ship by accident. */
+export const USING_MOCK = import.meta.env.VITE_USE_MOCK === '1' || import.meta.env.VITE_PREVIEW_FILE === '1'
+  || (import.meta.env.DEV && import.meta.env.VITE_USE_MOCK !== '0')
+export const api: Api = USING_MOCK ? mockApi : workerApi
 
 /** `score` is not in the API contract yet. The mock provides it, and screens hide it when it is missing. */
 export type ScoredLetter = Letter & { score?: number }

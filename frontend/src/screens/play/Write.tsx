@@ -9,7 +9,8 @@ import { prefersReducedMotion, useAsync, wait } from '../../lib/hooks'
 import { dative } from '../../lib/turkish'
 import { Button } from '../../ui/Button'
 import { Envelope, envelopeStyle } from '../../ui/Envelope'
-import { BackLink, Page } from '../../ui/Page'
+import { useBotCheck } from '../../ui/BotCheck'
+import { BackLink, Page, PrivacyNote } from '../../ui/Page'
 import { ErrorPage, LoadingPage } from '../../ui/States'
 import { Stamp } from '../../ui/Stamp'
 import { toast } from '../../ui/toast'
@@ -32,6 +33,7 @@ function LetterForm({ quiz, score }: { quiz: PublicQuiz; score: number }) {
   const [letter, setLetter] = useState(saved?.letter ?? '')
   const [tried, setTried] = useState(false)
   const [phase, setPhase] = useState<'write' | 'busy' | 'folding' | 'sealed'>('write')
+  const { getToken, botCheck } = useBotCheck('register')
   const missing = tried && !name.trim()
   const hasLetter = Boolean(letter.trim())
 
@@ -43,7 +45,10 @@ function LetterForm({ quiz, score }: { quiz: PublicQuiz; score: number }) {
     if (!name.trim()) return event.currentTarget.querySelector('input')?.focus()
     setPhase('busy')
     try {
-      await api.register(quiz.code, { displayName: name.trim(), ...(hasLetter && { letter: letter.trim() }) })
+      const turnstileToken = await getToken()
+      await api.register(quiz.code, {
+        displayName: name.trim(), ...(hasLetter && { letter: letter.trim() }), ...(turnstileToken && { turnstileToken }),
+      })
       ownEntry.set(quiz.code, { displayName: name.trim(), score })
       letterDraft.set(quiz.code, null)
       if (hasLetter && !prefersReducedMotion()) {
@@ -93,7 +98,9 @@ function LetterForm({ quiz, score }: { quiz: PublicQuiz; score: number }) {
           </div>
         </div>
         <Button type="submit" wide busy={phase === 'busy'}>{hasLetter ? 'Mektubu gönder' : 'Mektupsuz devam et'}</Button>
+        <PrivacyNote>Adın ve puanın sıralamada diğer katılanlara görünür. İkisini de mektubunla birlikte sonradan silebilirsin.</PrivacyNote>
       </form>
+      {botCheck}
     </Page>
   )
 }

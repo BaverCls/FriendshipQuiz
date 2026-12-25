@@ -5,7 +5,7 @@ import { homePath, questionsPath } from '../../app/paths'
 import { navigate } from '../../app/router'
 import { Button } from '../../ui/Button'
 import { InvitationCard } from '../../ui/InvitationCard'
-import { BackLink, Page } from '../../ui/Page'
+import { BackLink, Page, PrivacyNote } from '../../ui/Page'
 import { DetailsFields } from './DetailsFields'
 import { Steps } from './Steps'
 import { useStoredDraft } from './draft'
@@ -30,6 +30,7 @@ export function Personalize() {
           <h1>Önce davetini hazırlayalım</h1>
           <DetailsFields draft={draft} onChange={setDraft} nameError={tried && missing ? 'Arkadaşlarının seni tanıması için bir ad yaz.' : undefined} />
           <Button type="submit" wide>Sorulara geç</Button>
+          <PrivacyNote>Adın, notun ve soruların bağlantıya ya da koda sahip herkese görünür.</PrivacyNote>
         </form>
         <aside aria-label="Davetin önizlemesi">
           <InvitationCard name={draft.creatorName.trim()} avatar={draft.avatar} title={draft.title.trim() || DEFAULT_QUIZ_TITLE} message={draft.welcomeMessage.trim()} />

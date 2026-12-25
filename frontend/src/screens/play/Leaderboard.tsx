@@ -1,14 +1,44 @@
+import { useState } from 'react'
 import { createPath, publicPath } from '../../app/paths'
-import { api } from '../../data'
-import { ownEntry } from '../../data/local'
+import { navigate } from '../../app/router'
+import { api, currentAttempt, toApiError } from '../../data'
+import { letterDraft, ownEntry } from '../../data/local'
 import { useAsync } from '../../lib/hooks'
 import { genitive, accusative } from '../../lib/turkish'
 import { usePages } from '../../lib/usePages'
 import { Button, ButtonLink } from '../../ui/Button'
+import { ConfirmDialog } from '../../ui/Dialog'
 import { Page } from '../../ui/Page'
 import { Ranking } from '../../ui/Ranking'
 import { ErrorPage, LoadingPage, StateMessage } from '../../ui/States'
 import { Stamp } from '../../ui/Stamp'
+import { toast } from '../../ui/toast'
+
+/** Lets participants erase what they shared without having to ask the quiz owner. */
+function Withdraw({ code }: { code: string }) {
+  const attempt = useAsync(() => currentAttempt(code), code)
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  if (attempt.data?.status !== 'completed' || attempt.data.registration !== 'registered') return null
+  const withdraw = async () => {
+    setBusy(true)
+    try {
+      await api.withdraw(code)
+      ownEntry.set(code, null)
+      letterDraft.set(code, null)
+      toast('Adın ve mektubun silindi')
+      navigate(publicPath(code), { replace: true })
+    } catch (cause) { toast(toApiError(cause).message, 'error'); setBusy(false) }
+  }
+  return (
+    <div className="board-own">
+      <Button look="quiet" icon="trash" onClick={() => setOpen(true)}>Adımı ve mektubumu sil</Button>
+      <ConfirmDialog open={open} onClose={() => setOpen(false)} onConfirm={() => void withdraw()} danger busy={busy} title="Adın ve mektubun silinsin mi?" confirm="Kalıcı olarak sil">
+        <p>Sıralamadan çıkarsın, mektubun da silinir. Bu testi yeniden çözemez, sıralamayı da göremezsin. Geri alınamaz.</p>
+      </ConfirmDialog>
+    </div>
+  )
+}
 
 export function Leaderboard({ code }: { code: string }) {
   const quiz = useAsync(() => api.quiz(code), code)
@@ -47,6 +77,7 @@ export function Leaderboard({ code }: { code: string }) {
           : <section className="board-sheet"><Ranking entries={board.items} ownIndex={ownIndex} />
               {board.hasMore && <Button look="quiet" busy={board.loadingMore} onClick={() => void board.more()}>Devamını göster</Button>}
             </section>}
+        <Withdraw code={code} />
         <aside className="board-invite">
           <p>Peki seni kim ne kadar tanıyor?</p>
           <ButtonLink look="secondary" href={createPath}>Kendi testini hazırla</ButtonLink>

@@ -43,7 +43,7 @@ export function Result({ code }: { code: string }) {
             <p>İstersen {dative(quiz.creatorName)} bir mektup da bırakabilirsin.</p>
           </> : attempt.registration === 'registered'
             ? <ButtonLink wide href={leaderboardPath(code)}>Sıralamayı gör</ButtonLink>
-            : <p>Test sahibi bu sonucu sıralamadan kaldırdı.</p>}
+            : <p>Bu sonuç sıralamadan kaldırıldı.</p>}
         </div>
       </div>
     </Page>

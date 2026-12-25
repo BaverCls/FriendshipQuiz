@@ -11,9 +11,11 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "build": "npm run build:api && npm run build:web",
+    "build": "npm run build:web && npm run build:api",
     "build:api": "wrangler deploy --dry-run --env production --config backend/wrangler.jsonc --outdir backend/dist",
-    "build:web": "vite build --config frontend/vite.config.ts"
+    "build:web": "vite build --config frontend/vite.config.ts",
+    "deploy:check": "node scripts/check-deploy.mjs",
+    "deploy": "npm run deploy:check && npm run build:web && wrangler deploy --env production --config backend/wrangler.jsonc"
   },
   "dependencies": {
     "hono": "5.0.5",

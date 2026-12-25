@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import { homePath } from '../app/paths'
+import { homePath, privacyPath } from '../app/paths'
 import { PROJECT_NAME } from '../app/config'
 import { Link } from '../app/router'
 import { Icon } from './Icon'
@@ -20,6 +20,11 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
   return <Link href={href} className="back-link"><Icon name="back" />{children}</Link>
 }
 
+/** A short notice beside a form that collects personal data. */
+export function PrivacyNote({ children }: { children: ReactNode }) {
+  return <p className="privacy-note">{children} <Link href={privacyPath}>Gizlilik ve KVKK metni</Link></p>
+}
+
 /** Sets the ground colour and document title, and moves focus to the new screen. */
 export function Page({ title, ground = 'pudra', nav, bare, className = '', children }: {
   title: string; ground?: Ground; nav?: ReactNode; bare?: boolean; className?: string; children: ReactNode
@@ -36,6 +41,7 @@ export function Page({ title, ground = 'pudra', nav, bare, className = '', child
     <div className={`page ${className}`}>
       {!bare && <header className="topbar"><Brand />{nav && <nav aria-label="Sayfa">{nav}</nav>}</header>}
       <main ref={main} tabIndex={-1}>{children}</main>
+      {!bare && <footer className="page-foot"><Link href={privacyPath}>Gizlilik ve KVKK</Link></footer>}
     </div>
   )
 }
